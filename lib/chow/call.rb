@@ -1,6 +1,8 @@
 require 'faraday'
-require 'faraday_middleware'
-require 'typhoeus'
+require 'faraday/typhoeus'
+require 'faraday/gzip'
+require 'faraday/retry'
+require 'faraday/mashify'
 
 module Chow
   module Call

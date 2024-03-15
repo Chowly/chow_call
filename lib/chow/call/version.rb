@@ -1,5 +1,5 @@
 module Chow
   module Call
-    VERSION = "1.5.1"
+    VERSION = "2.9.0"
   end
 end

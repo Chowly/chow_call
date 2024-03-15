@@ -20,9 +20,11 @@ Gem::Specification.new do |spec|
   spec.bindir               = "bin"
   spec.require_paths        = ["lib"]
 
-  spec.add_dependency "typhoeus", "~> 1.4"
-  spec.add_dependency "faraday", "~> 1.5.1"
-  spec.add_dependency "faraday_middleware"
+  spec.add_dependency "faraday-typhoeus", "1.1.0"
+  spec.add_dependency "faraday-gzip", "2.0.1"
+  spec.add_dependency "faraday", "~> 2.0"
+  spec.add_dependency "faraday-retry", "1.0.3"
+  spec.add_dependency "faraday-mashify", "0.1.1"
 
   spec.add_development_dependency "appraisal", "~> 2.0"
   spec.add_development_dependency "coveralls_reborn", '~> 0.13'

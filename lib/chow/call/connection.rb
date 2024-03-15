@@ -1,5 +1,3 @@
-require 'typhoeus/adapters/faraday'
-
 module Chow
   module Call
     module Connection
@@ -11,7 +9,6 @@ module Chow
 
       # We use typhoeus instead of default NetHTTP so we can control how many retries are made
       # https://github.com/lostisland/faraday/issues/612
-      DEFAULT_ADAPTER_CLASS = Faraday::Adapter::Typhoeus
       DEFAULT_ADAPTER = :typhoeus
 
       DEFAULT_RETRY_OPTIONS = {
@@ -69,7 +66,7 @@ module Chow
           yield faraday if block_given?
 
           unless adapter_handles_gzip?(DEFAULT_ADAPTER)
-            faraday.use :gzip
+            faraday.request :gzip
           end
 
           faraday.adapter DEFAULT_ADAPTER
