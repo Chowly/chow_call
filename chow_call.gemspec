@@ -21,9 +21,9 @@ Gem::Specification.new do |spec|
   spec.require_paths        = ["lib"]
 
   spec.add_dependency "faraday-typhoeus", "1.1.0"
-  spec.add_dependency "faraday-gzip", "2.0.1"
+  spec.add_dependency "faraday-gzip"
   spec.add_dependency "faraday", "~> 2.0"
-  spec.add_dependency "faraday-retry", "1.0.3"
+  spec.add_dependency "faraday-retry"
   spec.add_dependency "faraday-mashify", "0.1.1"
 
   spec.add_development_dependency "appraisal", "~> 2.0"
