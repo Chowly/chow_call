@@ -51,6 +51,7 @@ module Chow
           'User-Agent'            => app,
           config.app_name_header  => app,
           config.app_env_header   => env,
+          'Accept-Encoding'       => adapter_handles_gzip?(DEFAULT_ADAPTER) ? 'gzip,deflate' : ''
         }
 
         request = {
