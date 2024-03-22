@@ -96,7 +96,7 @@ module Chow
       # @return [Boolean] Does the adapter handle gzip automatically or not
       # https://github.com/lostisland/faraday_middleware/blob/master/lib/faraday_middleware/gzip.rb#L9
       def adapter_handles_gzip?(adapter)
-        [:em_http, :net_http, :net_http_persistent].include?(adapter)
+        [:em_http, :net_http, :net_http_persistent, :typhoeus].include?(adapter)
       end
 
       def should_retry?
