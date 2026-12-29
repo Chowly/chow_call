@@ -30,21 +30,18 @@ module Chow
       # @param [String] env
       # @yieldparam [Faraday::Connection] Faraday connection object is yielded to a block
       def new(host:, timeout: nil, open_timeout: OPEN_TIMEOUT, app: guess_app, env: guess_env, retry_options: {}, &block)
-        @host = host
-        @retry_options = retry_options
-        @app = app or raise_missing_app!
-        @env = env or raise_missing_env!
-        @timeout = timeout or raise_missing_timeout!
-        @open_timeout = open_timeout or raise_missing_open_timeout!
-        create(&block)
+        app or raise_missing_app!
+        env or raise_missing_env!
+        timeout or raise_missing_timeout!
+        open_timeout or raise_missing_open_timeout!
+
+        create(host: host, timeout: timeout, open_timeout: open_timeout, app: app, env: env, retry_options: retry_options, &block)
       end
 
       private
 
-      attr_reader :app, :env, :host, :timeout, :open_timeout, :retry_options
-
       # @return [Faraday::Connection] Preconfigured Faraday Connection object, for hitting get, post, etc.
-      def create
+      def create(host:, timeout:, open_timeout:, app:, env:, retry_options:)
         builder = Faraday::RackBuilder.new(&Proc.new { |_| })
 
         headers = {
@@ -60,8 +57,8 @@ module Chow
         }
 
         Faraday.new(host, builder: builder, headers: headers, request: request) do |faraday|
-          if should_retry?
-            faraday.request :retry, fetch_retry_options
+          if should_retry?(retry_options)
+            faraday.request :retry, fetch_retry_options(retry_options)
           end
 
           yield faraday if block_given?
@@ -100,11 +97,11 @@ module Chow
         [:em_http, :net_http, :net_http_persistent, :typhoeus].include?(adapter)
       end
 
-      def should_retry?
+      def should_retry?(retry_options)
         retry_options.any? || config.retry
       end
 
-      def fetch_retry_options
+      def fetch_retry_options(retry_options)
         client_options = retry_options.any? ? retry_options : config.retry_options
 
         DEFAULT_RETRY_OPTIONS.merge(client_options) do |key, default_val, new_val|
